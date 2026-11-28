@@ -163,6 +163,42 @@ FORNECEDOR ↔ PRODUTO (via FORNECIMENTO)
 
 N:N
 
+## 4. Modelagem Física
+
+A implementação física do banco de dados Ferramentas Pro foi realizada no Supabase, utilizando PostgreSQL.
+
+### Estrutura do banco de dados
+
+![Estrutura](./03-PRINTS-SUPABASE/Captura%20de%20tela%202026-11-21%20165905.png)
+
+### Prints da implementação
+
+![Print 4](./03-PRINTS-SUPABASE/PRINT%204.png)
+
+![Print 5](./03-PRINTS-SUPABASE/PRINT%205%20.png)
+
+![Print 6](./03-PRINTS-SUPABASE/PRINT%206.png)
+
+![Print 7](./03-PRINTS-SUPABASE/PRINT%207.png)
+
+![Print 8](./03-PRINTS-SUPABASE/PRINT%208.png)
+
+![Print 9](./03-PRINTS-SUPABASE/PRINT%209.png)
+
+![Print 10](./03-PRINTS-SUPABASE/PRINT%2010.png)
+
+![Print 11](./03-PRINTS-SUPABASE/PRINT%2011.png)
+
+![Print 12](./03-PRINTS-SUPABASE/PRINT%2012.png)
+
+![Print 13](./03-PRINTS-SUPABASE/PRINT%2013.png)
+
+---
+
+
+
+
+
 5. Estrutura do repositório
 
 O projeto está organizado nas seguintes pastas:
