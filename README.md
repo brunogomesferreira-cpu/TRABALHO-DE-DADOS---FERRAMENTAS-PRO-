@@ -25,7 +25,11 @@ O objetivo do sistema é centralizar as informações de vendas, estoque, client
 O modelo conceitual apresenta as entidades, atributos,
 relacionamentos e cardinalidades do sistema Ferramentas Pro.
 
-![Modelo Conceitual](01-DIAGRAMAS/PRINT%201.png)
+## 2. Modelagem Conceitual
+
+O modelo conceitual apresenta as entidades, atributos e relacionamentos do sistema Ferramentas Pro.
+
+![MER](01-DIAGRAMAS/MER.png)
 
 3. Entidades e atributos
 
@@ -102,7 +106,12 @@ O modelo lógico apresenta a estrutura das tabelas,
 chaves primárias, chaves estrangeiras e relacionamentos
 do banco de dados.
 
-![Modelo Lógico](01-DIAGRAMAS/PRINT%202.png)
+## 3. Modelagem Lógica
+
+O modelo lógico apresenta as tabelas, chaves primárias e chaves estrangeiras do banco de dados.
+
+![DER](01-DIAGRAMAS/DER.png)
+
 
 4. Relacionamentos e cardinalidades
 
