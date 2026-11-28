@@ -220,13 +220,16 @@ FERRAMENTAS-PRO/
 
 O banco de dados Ferramentas Pro foi populado com registros para simular o funcionamento de uma loja de ferramentas e permitir a realização de consultas, operações CRUD e relatórios.
 
+
+
 ### Clientes
 
-![Clientes](./06-DADOS-CADASTRADOS/CLIENTE.png)
+![Clientes](./06-DADOS-CADASTRADOS/CLIENTES.png)
 
 ### Telefones dos clientes
 
-![Telefones](./06-DADOS-CADASTRADOS/CLIENTE_TELEFONE.png)
+![Telefones](./06-DADOS-CADASTRADOS/CLIENTE_TELEFONES.png)
+
 
 ### Estoque
 
