@@ -25,9 +25,6 @@ O objetivo do sistema é centralizar as informações de vendas, estoque, client
 O modelo conceitual apresenta as entidades, atributos,
 relacionamentos e cardinalidades do sistema Ferramentas Pro.
 
-## 2. Modelagem Conceitual
-
-O modelo conceitual apresenta as entidades, atributos e relacionamentos do sistema Ferramentas Pro.
 
 ![MER](01-DIAGRAMAS/MER.png)
 
