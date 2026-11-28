@@ -1,59 +1,181 @@
-# TRABALHO-DE-DADOS--FERRAMENTAS-PRO-
-TRABALHO DE DADOS - FERRAMENTAS PRO 
-Projeto de Banco de Dados: Loja de Ferramentas “  FERRAMENTAS PRO  ”
 1. Descrição da empresa
 
-A Ferramenta PRO é uma loja de ferramentas de médio porte que vende ferramentas manuais, elétricas, de jardinagem e materiais de construção. Atende pessoas físicas (clientes de bairro, pequenos reparos) e empresas (construtoras, marceneiros, prestadores de serviço). Tem cerca de 10 funcionários entre vendedores, caixas, estoquistas e gerente, e trabalha com vários fornecedores.
+A Ferramentas Pro é uma loja de ferramentas de médio porte que comercializa ferramentas manuais, elétricas, equipamentos de jardinagem e materiais de construção.
+
+Atende pessoas físicas, como clientes de bairro e pessoas que realizam pequenos reparos, e empresas, como construtoras, marceneiros e prestadores de serviços.
+
+A empresa possui aproximadamente 10 funcionários, entre vendedores, caixas, estoquistas e gerente, além de trabalhar com diversos fornecedores.
 
 2. Problema a ser resolvido
 
-Hoje os controles são feitos em cadernos e planilhas soltas, o que causa:
+Atualmente, os controles da empresa são realizados por meio de cadernos e planilhas separadas, ocasionando problemas como:
 
-Vendas sem registro confiável: não se sabe quem vendeu, para quem e o que foi vendido.
-Estoque desatualizado: produtos vendidos sem estar disponíveis, ou parados sem controle de quantidade mínima.
-Clientes sem cadastro: não há histórico de compras nem contato para promoções.
-Compras de reposição sem critério: não se sabe qual fornecedor entrega qual produto.
+Vendas sem registro confiável: dificuldade para identificar quem realizou a venda, para quem e quais produtos foram vendidos.
 
-O sistema vai centralizar vendas, estoque e clientes, permitindo consultar o histórico, controlar a reposição e calcular totais automaticamente.
+Estoque desatualizado: falta de controle sobre produtos disponíveis e quantidades mínimas.
+
+Clientes sem cadastro: ausência de histórico de compras e informações de contato.
+
+Compras de reposição sem critério: dificuldade para identificar quais fornecedores entregam determinados produtos.
+
+O objetivo do sistema é centralizar as informações de vendas, estoque, clientes e fornecedores, permitindo consultar históricos, controlar reposições e calcular valores automaticamente.
 
 3. Entidades e atributos
 
+O banco de dados é composto pelas seguintes entidades:
 
+Entidade
 
-Entidade	Atributos
-CLIENTE	id_cliente (PK), nome (C: primeiro_nome, sobrenome), cpf_cnpj, endereço (C: rua, numero, bairro, cidade, uf, cep), telefone (M), email, data_nascimento, idade , data_cadastro
-FUNCIONARIO	id_funcionario (PK), nome, cpf, cargo, salario, data_admissao, tempo_de_empresa 
-USUARIO_SISTEMA	id_usuario (PK), login, senha_hash, nivel_acesso, id_funcionario (FK, único)
-CATEGORIA	id_categoria (PK), nome, descricao
-PRODUTO	id_produto (PK), nome, descricao, marca, preco_custo, preco_venda, margem_lucro , id_categoria (FK)
-ESTOQUE	id_estoque (PK), quantidade_atual, quantidade_minima, localizacao_prateleira, data_ultima_atualizacao, id_produto (FK, único)
-FORNECEDOR	id_fornecedor (PK), razao_social, cnpj, telefone (M), email, cidade
-VENDA	id_venda (PK), data_venda, forma_pagamento, status, valor_total , id_cliente (FK), id_funcionario (FK)
+Principais atributos
 
-Entidades associativas (resolvem os N:N):
+CLIENTE
 
-Entidade	Atributos
-ITEM_VENDA	id_venda (PK, FK), id_produto (PK, FK), quantidade, preco_unitario, subtotal 
-FORNECIMENTO	id_fornecedor (PK, FK), id_produto (PK, FK), preco_compra, prazo_entrega_dias
-Atributos derivados e como são calculados
-idade = ano atual − ano de data_nascimento
-tempo_de_empresa = hoje − data_admissao
-margem_lucro = (preco_venda − preco_custo) / preco_custo × 100
-subtotal = quantidade × preco_unitario
-valor_total = soma dos subtotais dos itens da venda
+id_cliente (PK), nome, cpf_cnpj, endereço, telefone, email, data_nascimento, idade, data_cadastro
 
+FUNCIONARIO
 
+id_funcionario (PK), nome, cpf, cargo, salario, data_admissao, tempo_de_empresa
 
-4. Relacionamentos
-Relacionamento	Entidades	Cardinalidade	Tipo
-efetua	CLIENTE → VENDA	Um cliente efetua muitas vendas; cada venda é de um cliente	1:N
-realiza	FUNCIONARIO → VENDA	Um funcionário realiza muitas vendas	1:N
-classifica	CATEGORIA → PRODUTO	Uma categoria tem muitos produtos	1:N
-possui	PRODUTO ↔️ ESTOQUE	Cada produto tem um registro de estoque e vice-versa	1:1
-acessa	FUNCIONARIO ↔️ USUARIO_SISTEMA	Cada funcionário tem no máximo um usuário de sistema	1:1
-contém	VENDA ↔️ PRODUTO (via ITEM_VENDA)	Uma venda tem vários produtos; um produto está em várias vendas	N:N
-fornece	FORNECEDOR ↔️ PRODUTO (via FORNECIMENTO)	Um fornecedor fornece vários produtos; um produto pode ter vários fornecedores	N:N
+USUARIO_SISTEMA
 
+id_usuario (PK), login, senha_hash, nivel_acesso, id_funcionario (FK, único)
+
+CATEGORIA
+
+id_categoria (PK), nome, descricao
+
+PRODUTO
+
+id_produto (PK), nome, descricao, marca, preco_custo, preco_venda, margem_lucro, id_categoria (FK)
+
+ESTOQUE
+
+id_estoque (PK), quantidade_atual, quantidade_minima, localizacao_prateleira, data_ultima_atualizacao, id_produto (FK, único)
+
+FORNECEDOR
+
+id_fornecedor (PK), razao_social, cnpj, telefone, email, cidade
+
+VENDA
+
+id_venda (PK), data_venda, forma_pagamento, status, valor_total, id_cliente (FK), id_funcionario (FK)
+
+Entidades associativas
+
+As entidades associativas são utilizadas para resolver relacionamentos muitos para muitos (N:N).
+
+Entidade
+
+Atributos
+
+ITEM_VENDA
+
+id_venda (PK, FK), id_produto (PK, FK), quantidade, preco_unitario, subtotal
+
+FORNECIMENTO
+
+id_fornecedor (PK, FK), id_produto (PK, FK), preco_compra, prazo_entrega_dias
+
+Atributos derivados
+
+Alguns atributos são calculados automaticamente a partir de outras informações:
+
+Idade: ano atual menos ano de nascimento.
+
+Tempo de empresa: diferença entre a data atual e a data de admissão.
+
+Margem de lucro: (preço de venda − preço de custo) / preço de custo × 100.
+
+Subtotal: quantidade × preço unitário.
+
+Valor total: soma dos subtotais dos itens de uma venda.
+
+4. Relacionamentos e cardinalidades
+
+Relacionamento
+
+Entidades
+
+Cardinalidade
+
+Efetua
+
+CLIENTE → VENDA
+
+1:N
+
+Realiza
+
+FUNCIONARIO → VENDA
+
+1:N
+
+Classifica
+
+CATEGORIA → PRODUTO
+
+1:N
+
+Possui
+
+PRODUTO ↔ ESTOQUE
+
+1:1
+
+Acessa
+
+FUNCIONARIO ↔ USUARIO_SISTEMA
+
+1:1
+
+Contém
+
+VENDA ↔ PRODUTO (via ITEM_VENDA)
+
+N:N
+
+Fornece
+
+FORNECEDOR ↔ PRODUTO (via FORNECIMENTO)
+
+N:N
+
+5. Estrutura do repositório
+
+O projeto está organizado nas seguintes pastas:
+
+FERRAMENTAS-PRO/
+│
+├── 01-DIAGRAMAS/
+│   └── Diagramas MER e DER
+│
+├── 03-PRINTS-SUPABASE/
+│   └── Imagens da implementação
+│
+├── 04-OPERACOES-CRUD/
+│   └── Prints das operações CRUD
+│
+├── 05-RELATORIOS/
+│   └── Prints dos relatórios
+│
+└── README.md
+
+6. Tecnologias e ferramentas
+
+Supabase: implementação e gerenciamento do banco de dados.
+
+PostgreSQL: sistema de gerenciamento de banco de dados.
+
+GitHub: armazenamento e documentação do projeto.
+
+7. Objetivo final
+
+Desenvolver um banco de dados organizado e funcional para a loja Ferramentas Pro, permitindo melhorar o controle de clientes, funcionários, produtos, fornecedores, estoque e vendas.
+
+O projeto demonstra a aplicação prática dos conceitos de modelagem de dados, relacionamentos, integridade referencial e operações em banco de dados.
+
+Projeto acadêmico — Ferramentas Pro
+Desenvolvimento de Banco de Dados.
 
 
 
