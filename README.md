@@ -20,6 +20,13 @@ Compras de reposição sem critério: dificuldade para identificar quais fornece
 
 O objetivo do sistema é centralizar as informações de vendas, estoque, clientes e fornecedores, permitindo consultar históricos, controlar reposições e calcular valores automaticamente.
 
+## 2. Modelagem Conceitual
+
+O modelo conceitual apresenta as entidades, atributos,
+relacionamentos e cardinalidades do sistema Ferramentas Pro.
+
+![Modelo Conceitual](01-DIAGRAMAS/PRINT%201.png)
+
 3. Entidades e atributos
 
 O banco de dados é composto pelas seguintes entidades:
@@ -89,6 +96,13 @@ Margem de lucro: (preço de venda − preço de custo) / preço de custo × 100.
 Subtotal: quantidade × preço unitário.
 
 Valor total: soma dos subtotais dos itens de uma venda.
+## 3. Modelagem Lógica
+
+O modelo lógico apresenta a estrutura das tabelas,
+chaves primárias, chaves estrangeiras e relacionamentos
+do banco de dados.
+
+![Modelo Lógico](01-DIAGRAMAS/PRINT%202.png)
 
 4. Relacionamentos e cardinalidades
 
@@ -167,7 +181,23 @@ Supabase: implementação e gerenciamento do banco de dados.
 PostgreSQL: sistema de gerenciamento de banco de dados.
 
 GitHub: armazenamento e documentação do projeto.
+## 6. CRUD
 
+### INSERT — Inserção de dados
+
+![INSERT](04-OPERACOES-CRUD/INSERT.png)
+
+### SELECT — Consulta de dados
+
+![SELECT](04-OPERACOES-CRUD/SELECT.png)
+
+### UPDATE — Atualização de dados
+
+![UPDATE](04-OPERACOES-CRUD/UPDATE.png)
+
+### DELETE — Exclusão de dados
+
+![DELETE](04-OPERACOES-CRUD/DELETE.png)
 7. Objetivo final
 
 Desenvolver um banco de dados organizado e funcional para a loja Ferramentas Pro, permitindo melhorar o controle de clientes, funcionários, produtos, fornecedores, estoque e vendas.
