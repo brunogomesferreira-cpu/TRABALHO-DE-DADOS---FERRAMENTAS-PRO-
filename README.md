@@ -285,6 +285,53 @@ Desenvolver um banco de dados organizado e funcional para a loja Ferramentas Pro
 O projeto demonstra a aplicação prática dos conceitos de modelagem de dados, relacionamentos, integridade referencial e operações em banco de dados.
 
 Projeto acadêmico — Ferramentas Pro
+
+## 7. Relatórios
+
+Os relatórios foram desenvolvidos utilizando consultas SQL no Supabase, com o objetivo de analisar os dados armazenados no banco de dados Ferramentas Pro e auxiliar na gestão da empresa.
+
+### Relatório 1
+
+![Relatório 1](./05-RELATORIOS/RELATORIO%201.png)
+
+### Relatório 2
+
+![Relatório 2](./05-RELATORIOS/RELATORIO%202.png)
+
+### Relatório 3
+
+![Relatório 3](./05-RELATORIOS/RELATORIO%203%20.png)
+
+### Relatório 4
+
+![Relatório 4](./05-RELATORIOS/RELATORIO%204.png)
+
+### Relatório 5
+
+![Relatório 5](./05-RELATORIOS/RELATORIO%205%20.png)
+
+### Relatório 6
+
+![Relatório 6](./05-RELATORIOS/RELATORIO%206.png)
+
+### Relatório 7
+
+![Relatório 7](./05-RELATORIOS/RELATORIO%207.png)
+
+### Relatório 8
+
+![Relatório 8](./05-RELATORIOS/RELATORIO%208.png)
+
+### Relatório 9
+
+![Relatório 9](./05-RELATORIOS/RELATORIO%209%20.png)
+
+### Relatório 10
+
+![Relatório 10](./05-RELATORIOS/RELATORIO%2010.png)
+
+---
+
 Desenvolvimento de Banco de Dados.
 
 
